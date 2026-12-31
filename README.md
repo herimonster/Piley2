@@ -8,8 +8,6 @@ Piley2 combines photos, scans and pages from existing PDFs in one document. Drag
 
 ## Release candidate 1.2.1-rc.2
 
-**Share the original Windows setup ZIP.** It contains the launcher, app code, artwork and notices. A single first-run download prepares the local runtime. Keep that installed folder private because the downloaded software has its own redistribution terms. The source ZIP also includes the English and German OCR models and PDF font under their original terms.
-
 ### Windows x64
 
 1. Extract **Piley2-1.2.1-rc.2-Windows-x64.zip** to a new writable local folder with a short path on Windows 10 22H2 or Windows 11. Leave the entire folder together.
