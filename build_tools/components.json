@@ -1,0 +1,112 @@
+{
+  "python16.zip": {
+    "url": "https://www.python.org/ftp/python/3.13.16/python-3.13.16-embed-amd64.zip",
+    "sha256": "97dae5274cc54867065e8d5a3226e48c35017ed332a0fdb0e27d5b5821961297",
+    "bytes": 11439094
+  },
+  "im.7z": {
+    "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-portable-Q16-x64.7z",
+    "sha256": "8b84337dbd326ee28c691b53e184c6014c7ec9b977c8001b82d34a0136ffcf4e",
+    "bytes": 12372959,
+    "files": [
+      "LICENSE.txt",
+      "NOTICE.txt",
+      "colors.xml",
+      "configure.xml",
+      "delegates.xml",
+      "english.xml",
+      "locale.xml",
+      "log.xml",
+      "magick.exe",
+      "mime.xml",
+      "policy.xml",
+      "sRGB.icc",
+      "thresholds.xml",
+      "type-ghostscript.xml",
+      "type.xml"
+    ]
+  },
+  "tess.exe": {
+    "url": "https://github.com/tesseract-ocr/tesseract/releases/download/5.5.6/tesseract-ocr-w64-setup-5.5.6.20261219.exe",
+    "sha256": "094084a2c183be3b2d834ae5e15a942ebb85695ea164b1364e50d650c931d7e8",
+    "bytes": 20531742,
+    "files": [
+      "doc/AUTHORS",
+      "doc/LICENSE",
+      "doc/README.md",
+      "doc/sbom.spdx.json",
+      "libLerc.dll",
+      "libarchive-13.dll",
+      "libb2-1.dll",
+      "libbrotlicommon.dll",
+      "libbrotlidec.dll",
+      "libbz2-1.dll",
+      "libc++.dll",
+      "libcurl-4.dll",
+      "libdeflate.dll",
+      "libgif-7.dll",
+      "libiconv-2.dll",
+      "libidn2-0.dll",
+      "libintl-8.dll",
+      "libjpeg-8.dll",
+      "libleptonica-6.dll",
+      "liblz4.dll",
+      "liblzma-5.dll",
+      "libopenjp2-7.dll",
+      "libpng16-16.dll",
+      "libpsl-5.dll",
+      "libsharpyuv-0.dll",
+      "libssh2-1.dll",
+      "libtesseract-5.dll",
+      "libtiff-6.dll",
+      "libunistring-5.dll",
+      "libwebp-7.dll",
+      "libwebpmux-3.dll",
+      "libz-1.dll",
+      "libzstd.dll",
+      "tessdata/pdf.ttf",
+      "tesseract.exe",
+      "zlib1.dll"
+    ]
+  },
+  "eng.traineddata": {
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/eng.traineddata",
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "bytes": 4113088
+  },
+  "deu.traineddata": {
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/deu.traineddata",
+    "sha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+    "bytes": 1525436
+  },
+  "7z2607-x64.exe": {
+    "url": "https://github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe",
+    "sha256": "8e060d5a418d7f546bfe731676c8eccf7955f529f17b15a33bf4059200c37e49",
+    "bytes": 1662272
+  },
+  "7zr.exe": {
+    "url": "https://github.com/ip7z/7zip/releases/download/26.07/7zr.exe",
+    "sha256": "62eaefc9b69b9e9946438f552ba465521988c10611ed5e703e6bbb15747f2beb",
+    "bytes": 601600
+  },
+  "pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl": {
+    "url": "https://files.pythonhosted.org/packages/a0/52/b558c79bc32310361a37d1e894c2251a3557daec380be5f6d2a9223e8ef3/pyside6_essentials-6.9.3-cp39-abi3-win_amd64.whl",
+    "sha256": "21f98077c135864473089e59a6a0bd828e64c6644b3dd7267b102da4a2ee8f21",
+    "bytes": 73593457
+  },
+  "shiboken6-6.9.3-cp39-abi3-win_amd64.whl": {
+    "url": "https://files.pythonhosted.org/packages/50/be/f6bb3fc89623dd01ac67cd6be357e585ea5081536b275008b6c8d6fa7c28/shiboken6-6.9.3-cp39-abi3-win_amd64.whl",
+    "sha256": "f1498176d2d5bcade7d662e1fc5143980fb008b6c78b966289d29a4ae86cd0c6",
+    "bytes": 1166242
+  },
+  "pypdf-6.21.4-py3-none-any.whl": {
+    "url": "https://files.pythonhosted.org/packages/3f/4b/77e8ad4ac42c9d93600f40541a50e9feb3a61d2bbee2d76f659346072051/pypdf-6.21.4-py3-none-any.whl",
+    "sha256": "33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c",
+    "bytes": 410430
+  },
+  "pypdfium2-5.16.1-py3-none-win_amd64.whl": {
+    "url": "https://files.pythonhosted.org/packages/27/50/73023b28115d518e2e6a5b8f55e597bc6f64302bedc0fb80abb90fbe2e1c/pypdfium2-5.16.1-py3-none-win_amd64.whl",
+    "sha256": "90e3484ee3eec10daddf2d1509e7d7bd06e845437b76941e870720633df13391",
+    "bytes": 4294249
+  }
+}

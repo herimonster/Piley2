@@ -1,0 +1,79 @@
+Piley2 hedgehog artwork
+=======================
+
+Copyright (c) 2026 herimonster
+All rights reserved except as set out below.
+
+The original Piley hedgehog and its Piley2 designs are excluded from the
+MIT License in LICENSE.txt. This includes the logo, icon and animation in
+piley2/assets/mark.png, piley2/assets/piley2.ico and piley2/assets/busy.gif,
+their copies under app/ on Windows, the icon embedded in Piley2.exe and the
+hedgehog as shown in preview.png, preview-de.png and other screenshots.
+
+You may do the following free of charge.
+
+* Use and display the artwork as part of Piley2. You may copy and share
+  complete, unmodified official Piley2 releases, including source and
+  Windows setup archives, with the artwork and this notice intact.
+* Host, clone and fork the repository, including on GitHub, and keep the
+  unchanged artwork and this notice in source forks for development,
+  review and contributions. You may build, run and test local copies,
+  including versions with changes to the code, with the unchanged artwork.
+* Show Piley2 in screenshots or recordings for documentation, reviews,
+  demonstrations and support. Keep the hedgehog in its application context.
+
+Before distributing a modified application with the hedgehog, obtain
+permission from herimonster or replace the artwork throughout the build,
+including embedded icons and promotional images. The source fork and
+documentation permissions above still apply.
+
+Other uses, including separate distribution of the artwork, adaptations
+of the hedgehog, merchandise and branding another product, require prior
+permission from herimonster. No endorsement is implied.
+
+These terms cover only the artwork. They do not limit the MIT rights in
+the code, rights under third-party licenses, rights granted by applicable
+hosting terms or rights granted by law.
+
+
+Piley2-Igelgrafiken
+===================
+
+Copyright (c) 2026 herimonster
+Alle Rechte vorbehalten, soweit nachstehend nichts anderes geregelt ist.
+
+Der ursprüngliche Piley-Igel und seine Darstellungen in Piley2 sind von
+der MIT-Lizenz in LICENSE.txt ausgenommen. Dazu gehören das Logo, das
+Symbol und die Animation in piley2/assets/mark.png, piley2/assets/piley2.ico
+und piley2/assets/busy.gif, die Kopien unter app/ in der Windows-Version,
+das in Piley2.exe eingebettete Symbol und der Igel in preview.png,
+preview-de.png und weiteren Bildschirmaufnahmen.
+
+Die folgenden Nutzungen sind unentgeltlich gestattet.
+
+* Sie dürfen die Grafiken im Rahmen von Piley2 nutzen und anzeigen.
+  Sie dürfen vollständige, unveränderte offizielle Versionen von Piley2
+  einschließlich der Quellcode- und Windows-Archive mit allen Grafiken
+  und diesem Hinweis kopieren und weitergeben.
+* Sie dürfen das Repository auch auf GitHub bereitstellen, klonen und
+  Forks erstellen. Für Entwicklung, Prüfung und Beiträge dürfen die
+  unveränderten Grafiken zusammen mit diesem Hinweis in Quellcode-Forks
+  verbleiben. Sie dürfen lokale Versionen auch mit geändertem Code und
+  unveränderten Grafiken erstellen, ausführen und testen.
+* Sie dürfen Piley2 zur Dokumentation, für Rezensionen, Vorführungen und
+  Hilfestellungen in Bildschirmfotos und Videos zeigen. Der Igel muss
+  dabei im Zusammenhang mit der Anwendung zu sehen sein.
+
+Wenn Sie eine geänderte Anwendung mit dem Igel weitergeben möchten,
+holen Sie vorab die Zustimmung von herimonster ein oder ersetzen Sie die
+Grafiken vollständig, auch in eingebetteten Symbolen und Werbebildern.
+Die obigen Erlaubnisse für Quellcode-Forks und Dokumentation gelten weiter.
+
+Andere Nutzungen wie die separate Weitergabe der Grafiken, Bearbeitungen
+des Igels, die Verwendung auf Fanartikeln oder als Kennzeichen anderer
+Produkte bedürfen der vorherigen Zustimmung von herimonster. Daraus folgt
+keine Empfehlung durch herimonster.
+
+Diese Bedingungen gelten nur für die Grafiken. Die MIT-Lizenz für den
+Code, Lizenzen Dritter, Rechte aus den geltenden Nutzungsbedingungen
+der Hosting-Plattform sowie gesetzliche Rechte bleiben unberührt.

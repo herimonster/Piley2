@@ -1,0 +1,51 @@
+﻿PILEY2  1.2.1-rc.2  /  WINDOWS x64
+
+1. Entpacken Sie das vollständige ZIP unter Windows 10 22H2 oder Windows 11
+   x64 in einen neuen, beschreibbaren Ordner mit kurzem Pfad. Die Ordner app
+   und notices müssen neben Piley2.exe liegen. Das Programm ist unsigniert.
+2. Starten Sie Piley2.exe. Bestätigen Sie den einmaligen Download von etwa
+   132 MB von Python.org, dem Dateidienst von PyPI und GitHub. Halten Sie
+   700 MB Speicherplatz frei. Alle Downloads werden überprüft. Piley2 legt
+   seine eigene Laufzeitumgebung im selben Ordner an. Dafür sind weder
+   Administratorrechte noch eine systemweite Installation erforderlich.
+3. Danach startet Piley2.exe auch offline. Ihre Dateien und die Texterkennung
+   bleiben auf diesem Computer. Bei einem Abbruch starten Sie das Programm
+   erneut. Entpacken Sie bei fehlenden Dateien das ganze ZIP in einen neuen
+   Ordner. Check-Piley2.cmd prüft Piley2 mit temporären Beispieldateien.
+
+Piley2 von herimonster
+
+Der Piley2-Code steht unter der MIT-Lizenz (LICENSE.txt). Für die
+Igelgrafiken gelten eigene Bedingungen (ARTWORK.txt). Sie dürfen das
+unveränderte ZIP-Archiv mit allen Grafiken und Hinweisen weitergeben.
+Der eingerichtete Ordner enthält zusätzliche Software von Drittanbietern
+mit eigenen Lizenzbedingungen. Bewahren Sie ihn auf Ihrem Computer auf.
+
+Piley2 nutzt Qt, PySide6 und Shiboken unter der GNU LGPL Version 3.
+Sie dürfen die Bibliotheken durch kompatible Versionen ersetzen und die
+Anwendung zur Fehlersuche bei diesen Änderungen zurückentwickeln. Siehe
+notices/Qt-SOURCE.txt, notices/LGPL-3 und notices/GPL-3. F1 öffnet die Hilfe
+mit den Registern „Über Piley2“ und „Lizenzen“.
+
+Dateien zusammenstellen
+
+1. Wählen Sie „Dateien hinzufügen“ oder ziehen Sie Bilder und PDFs ins
+   Fenster. Jede PDF-Seite erscheint einzeln. Bei mehrseitigen Bilddateien
+   wird nur das erste Bild geladen. Sie können dieselbe PDF mehrfach laden.
+2. Ziehen Sie die Seiten in die gewünschte Reihenfolge. Jede Seite lässt
+   sich einzeln drehen oder entfernen.
+3. „Einpassen“ zeigt die ganze Seite auf A4. „Füllen“ kann Ränder abschneiden.
+   Mit „PDF-Seitengrößen behalten“ übernehmen Sie die Originalformate aller
+   PDF-Seiten. Bilder werden weiterhin auf A4 gesetzt.
+4. Wählen Sie ein Bild aus, um Helligkeit, Kontrast, Komprimierung und
+   Texterkennung einzustellen. „Durchsuchbare PDF“ ist für Bilder von
+   Anfang an aktiv. Mit „PDF-Text anzeigen“ können Sie vorhandenen Text
+   einer PDF-Seite prüfen und kopieren.
+5. Wählen Sie „PDF exportieren“ und speichern Sie die Datei unter einem
+   neuen Namen. Mit „PDF öffnen“ können Sie das Ergebnis prüfen.
+
+Lassen Sie die Originale bis zum Export an ihrem Speicherort. Verwenden Sie
+unverschlüsselte PDFs. Formulare, Links, Lesezeichen und digitale Signaturen
+können sich ändern oder verloren gehen. Beim Beschneiden bleiben ausgeblendete
+Inhalte unter Umständen erhalten. Verwenden Sie zum Schwärzen ein eigenes
+Werkzeug.

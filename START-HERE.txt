@@ -1,0 +1,44 @@
+﻿PILEY2  1.2.1-rc.2  /  WINDOWS x64
+
+Deutsch — siehe ERSTE-SCHRITTE.txt.
+
+1. Extract the entire ZIP into a new, writable folder on Windows 10 22H2
+   or Windows 11 x64. Keep the path short. Leave the app and notices
+   folders beside Piley2.exe. The launcher is unsigned.
+2. Run Piley2.exe. Confirm the one-time download of about 132 MB from
+   Python.org, PyPI’s file service and GitHub. Allow 700 MB of free space.
+   Setup checks every download and installs a private runtime in this
+   folder. It needs no administrator privileges or system-wide installation.
+3. Once setup finishes, launch Piley2.exe in the same folder, even offline.
+   Files and text recognition stay on this computer. If setup is interrupted,
+   reopen the launcher. If a folder is incomplete, extract a fresh copy.
+   Check-Piley2.cmd runs diagnostics using temporary sample documents.
+
+Piley2 by herimonster
+
+The original code is MIT licensed (LICENSE.txt). The hedgehog artwork
+has separate terms (ARTWORK.txt). You can share the original setup ZIP
+with the artwork and notices intact. The installed folder includes extra
+third-party software with its own terms. Keep it on your computer.
+
+Piley2 uses Qt, PySide6 and Shiboken under the GNU LGPL version 3.
+You may replace those libraries with compatible versions and reverse
+engineer the app to debug those changes. See notices/Qt-SOURCE.txt,
+notices/LGPL-3 and notices/GPL-3. Press F1 for About and Licenses.
+
+Combining files
+
+1. Choose Add files or drop images and PDFs into the window. Every PDF page
+   appears separately. For animated or multipage images the first frame is
+   used. You may import the same PDF more than once.
+2. Drag pages to reorder. Select any page to rotate or remove it.
+3. A4 Fit shows the full page. Fill can crop the edges. Keep PDF page sizes
+   preserves each PDF page's dimensions. Images stay on A4.
+4. Select an image to change brightness, contrast, compression and OCR.
+   Searchable PDF is on by default for images. Imported PDFs keep their
+   existing text. View PDF text lets you inspect and copy it.
+5. Export PDF under a new name. Click Open PDF and check the result.
+
+Keep your sources in place until export. Use unlocked PDFs. Forms, links,
+bookmarks and signatures may change or be lost. Cropping a PDF may leave
+hidden content in the file. Use a dedicated tool for redaction.

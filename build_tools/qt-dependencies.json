@@ -1,0 +1,157 @@
+{
+  "bundled": [
+    "PySide6/Qt6Core.dll",
+    "PySide6/Qt6Gui.dll",
+    "PySide6/Qt6Svg.dll",
+    "PySide6/Qt6Widgets.dll",
+    "PySide6/QtCore.pyd",
+    "PySide6/QtGui.pyd",
+    "PySide6/QtSvg.pyd",
+    "PySide6/QtWidgets.pyd",
+    "PySide6/concrt140.dll",
+    "PySide6/msvcp140.dll",
+    "PySide6/msvcp140_1.dll",
+    "PySide6/msvcp140_2.dll",
+    "PySide6/msvcp140_codecvt_ids.dll",
+    "PySide6/plugins/iconengines/qsvgicon.dll",
+    "PySide6/plugins/imageformats/qgif.dll",
+    "PySide6/plugins/imageformats/qico.dll",
+    "PySide6/plugins/imageformats/qjpeg.dll",
+    "PySide6/plugins/imageformats/qsvg.dll",
+    "PySide6/plugins/platforms/qoffscreen.dll",
+    "PySide6/plugins/platforms/qwindows.dll",
+    "PySide6/pyside6.abi3.dll",
+    "PySide6/vcomp140.dll",
+    "PySide6/vcruntime140.dll",
+    "PySide6/vcruntime140_1.dll",
+    "shiboken6/Shiboken.pyd",
+    "shiboken6/concrt140.dll",
+    "shiboken6/msvcp140.dll",
+    "shiboken6/msvcp140_1.dll",
+    "shiboken6/msvcp140_2.dll",
+    "shiboken6/msvcp140_codecvt_ids.dll",
+    "shiboken6/shiboken6.abi3.dll",
+    "shiboken6/vcruntime140.dll",
+    "shiboken6/vcruntime140_1.dll"
+  ],
+  "system": {
+    "advapi32.dll": [
+      "Qt6Core.dll",
+      "qwindows.dll"
+    ],
+    "authz.dll": [
+      "Qt6Core.dll"
+    ],
+    "comdlg32.dll": [
+      "qwindows.dll"
+    ],
+    "d3d11.dll": [
+      "Qt6Gui.dll"
+    ],
+    "d3d12.dll": [
+      "Qt6Gui.dll"
+    ],
+    "d3d9.dll": [
+      "qwindows.dll"
+    ],
+    "dwmapi.dll": [
+      "Qt6Widgets.dll",
+      "qwindows.dll"
+    ],
+    "dwrite.dll": [
+      "Qt6Gui.dll"
+    ],
+    "dxgi.dll": [
+      "Qt6Gui.dll"
+    ],
+    "gdi32.dll": [
+      "Qt6Gui.dll",
+      "Qt6Widgets.dll",
+      "qwindows.dll"
+    ],
+    "imm32.dll": [
+      "qwindows.dll"
+    ],
+    "kernel32.dll": [
+      "Qt6Core.dll",
+      "Qt6Gui.dll",
+      "Qt6Svg.dll",
+      "Qt6Widgets.dll",
+      "QtSvg.pyd",
+      "Shiboken.pyd",
+      "concrt140.dll",
+      "msvcp140.dll",
+      "msvcp140_1.dll",
+      "msvcp140_2.dll",
+      "msvcp140_codecvt_ids.dll",
+      "pyside6.abi3.dll",
+      "qgif.dll",
+      "qico.dll",
+      "qjpeg.dll",
+      "qoffscreen.dll",
+      "qsvg.dll",
+      "qsvgicon.dll",
+      "qwindows.dll",
+      "shiboken6.abi3.dll",
+      "vcomp140.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll"
+    ],
+    "mpr.dll": [
+      "Qt6Core.dll"
+    ],
+    "netapi32.dll": [
+      "Qt6Core.dll"
+    ],
+    "ole32.dll": [
+      "Qt6Core.dll",
+      "Qt6Gui.dll",
+      "qwindows.dll"
+    ],
+    "oleaut32.dll": [
+      "Qt6Core.dll",
+      "qwindows.dll"
+    ],
+    "setupapi.dll": [
+      "qwindows.dll"
+    ],
+    "shell32.dll": [
+      "Qt6Core.dll",
+      "Qt6Gui.dll",
+      "qwindows.dll"
+    ],
+    "shlwapi.dll": [
+      "qwindows.dll"
+    ],
+    "uiautomationcore.dll": [
+      "qwindows.dll"
+    ],
+    "user32.dll": [
+      "Qt6Core.dll",
+      "Qt6Gui.dll",
+      "Qt6Widgets.dll",
+      "qwindows.dll",
+      "vcomp140.dll"
+    ],
+    "userenv.dll": [
+      "Qt6Core.dll"
+    ],
+    "uxtheme.dll": [
+      "Qt6Gui.dll",
+      "Qt6Widgets.dll"
+    ],
+    "version.dll": [
+      "Qt6Core.dll"
+    ],
+    "winmm.dll": [
+      "Qt6Core.dll",
+      "qwindows.dll"
+    ],
+    "ws2_32.dll": [
+      "Qt6Core.dll"
+    ],
+    "wtsapi32.dll": [
+      "qwindows.dll"
+    ]
+  }
+}
