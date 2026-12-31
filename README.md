@@ -80,10 +80,6 @@ OCR reads the visible, adjusted pixels before any JPEG compression or downsampli
 | Fit preview to window | Ctrl+0 |
 | Help | F1 |
 
-### Replace the busy animation
-
-Close Piley2, replace `app/piley2/assets/busy.gif` in the extracted Windows folder, then reopen it. The source copy is at `piley2/assets/busy.gif`. A transparent or white background works well. Qt scales the animation to fit the progress window. No rebuild is needed when changing the file inside an extracted bundle.
-
 ### Add an OCR language
 
 Place a trusted Tesseract 5 language model such as `fra.traineddata` in `app/runtime/tools/tesseract/tessdata` in the extracted Windows folder or `tools/tesseract/tessdata` in the source folder. Restart the app. Models are available from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Use the same model family for combined languages. The build includes English, German and a combined English + German choice.
