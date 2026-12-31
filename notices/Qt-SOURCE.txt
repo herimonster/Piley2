@@ -1,0 +1,47 @@
+Qt, Qt for Python and Shiboken   /   6.9.3
+=============================================
+
+Qt libraries and bindings are downloaded from the publishers on the
+recipient's computer during Windows setup. Native installations use the
+packages chosen by the local Python environment.
+
+The Piley2 application uses these libraries under GNU LGPL version 3.
+See LGPL-3 and GPL-3 in this folder. You may replace the shared libraries
+with compatible modified versions and reverse engineer Piley2 to debug
+those changes. On Windows, close the app and back up the runtime first.
+Replace the compatible packages under app/runtime/PySide6 and
+app/runtime/shiboken6. Keep the existing paths. The launcher checks
+download hashes at setup and does not lock the installed libraries.
+
+Qt, Qt for Python und Shiboken werden unter der GNU LGPL Version 3 genutzt.
+Die Texte stehen in LGPL-3 und GPL-3. Sie dürfen die Bibliotheken durch
+kompatible eigene Versionen ersetzen und die App zur Fehlersuche bei diesen
+Änderungen zurückentwickeln. Schließen Sie Piley2 und sichern Sie Ihre
+Dateien. Ersetzen Sie die Bibliotheken unter app/runtime/PySide6 und
+app/runtime/shiboken6 mit unveränderten Pfaden. Die Prüfsummen werden
+nur während der Einrichtung kontrolliert.
+
+Upstream source archives / Quellcode der Anbieter
+SHA-256 of each archive checked for this release candidate
+
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.9.3-src/pyside-setup-everywhere-src-6.9.3.tar.xz
+7cd2d5abb98f2e6f442b0e41f5fcf930e7312ae4b17f681316b1adc7b63bb172
+
+https://download.qt.io/archive/qt/6.9/6.9.3/submodules/qtbase-everywhere-src-6.9.3.tar.xz
+c5a1a2f660356ec081febfa782998ae5ddbc5925117e64f50e4be9cd45b8dc6e
+
+https://download.qt.io/archive/qt/6.9/6.9.3/submodules/qtimageformats-everywhere-src-6.9.3.tar.xz
+4fb26bdbfbd4b8e480087896514e11c33aba7b6b39246547355ea340c4572ffe
+
+https://download.qt.io/archive/qt/6.9/6.9.3/submodules/qtsvg-everywhere-src-6.9.3.tar.xz
+db76aa3358cbbe6fce7da576ff4669cb9801920188c750d3b12783bbe97026e2
+
+https://download.qt.io/archive/qt/6.9/6.9.3/submodules/qttranslations-everywhere-src-6.9.3.tar.xz
+f36d545e6681b146fd79b3ebb74ef275e88694cf81eae8323327cae3bfc490a1
+
+The third-party notices in Qt-6.9.3.txt come from the corresponding Qt
+source packages. For the Python code used by Shiboken, see PSF-3.7.0.txt.
+© Copyright 2001-2018, Python Software Foundation.
+
+https://doc.qt.io/archives/qt-6.9/licenses-used-in-qt.html
+https://www.qt.io/development/open-source-lgpl-obligations

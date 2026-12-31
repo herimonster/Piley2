@@ -1,0 +1,47 @@
+Piley2 1.2.1-rc.2   /   Hinweise zu Software von Drittanbietern
+================================================================
+
+Das Windows-Archiv enthält die Anwendung und das Startprogramm. Mit Ihrer
+Zustimmung lädt das Programm die benötigten Komponenten beim ersten Start
+direkt von den Anbietern. Dateigrößen und SHA-256-Prüfsummen werden geprüft.
+Die private Laufzeitumgebung liegt danach unter app/runtime. Geben Sie das
+ursprüngliche ZIP-Archiv weiter. Für zusätzliche Software im eingerichteten
+Ordner gelten eigene Bedingungen zur Weitergabe. Das Quellcodearchiv enthält
+die Sprachdaten für Deutsch und Englisch und die PDF-Schrift von Tesseract.
+
+Der Piley2-Code von herimonster steht unter der MIT-Lizenz in LICENSE.txt.
+Für die Igelgrafiken gilt ARTWORK.txt. Beide Dateien liegen im Hauptordner
+von Piley2. Lizenzen von Drittanbietern bleiben unverändert.
+
+Qt, PySide6 und Shiboken 6.9.3
+------------------------------
+© The Qt Company Ltd und Mitwirkende. Die Bibliotheken werden unter der
+GNU LGPL Version 3 genutzt. Sie dürfen diese verändern, durch kompatible
+Bibliotheken ersetzen und Piley2 zur Fehlersuche bei diesen Änderungen
+zurückentwickeln. Die Lizenztexte finden Sie in LGPL-3 und GPL-3. Die Datei
+Qt-SOURCE.txt nennt die Quellcodearchive und erläutert den Austausch.
+Qt-6.9.3.txt enthält weitere Hinweise, darunter Robert Penners Funktionen
+und Intel TinyCBOR. Siehe auch PSF-3.7.0.txt.
+
+Weitere Komponenten
+-------------------
+Python 3.13.16 und Microsoft-Laufzeitdateien für Windows x64
+    app/runtime/LICENSE.txt einschließlich der Windows-Bedingungen
+pypdf 6.21.4, BSD-3-Clause
+    pypdf.txt
+pypdfium2 5.16.1, Apache 2.0 oder BSD-3-Clause, und PDFium 161.0.8216.0
+    PDFium.txt, pypdfium2-Apache-2.0.txt, pypdfium2-BSD-3-Clause.txt
+    app/runtime/pypdfium2-5.16.1.dist-info/licenses/
+ImageMagick 7.1.2-39, ImageMagick Studio LLC und Mitwirkende
+    ImageMagick.txt, ImageMagick-NOTICE.txt und ImageMagick.cdx.json
+Tesseract 5.5.6 und tessdata_fast 4.1.0, Apache 2.0
+    Tesseract-LICENSE.txt, Tesseract-AUTHORS.txt und tesseract/
+7-Zip 26.07, nur während der Einrichtung
+    7-Zip.txt und LGPL-2.1
+Startprogramm, kompiliert mit Zig 0.14.1 und MinGW-w64
+    Zig-LICENSE.txt, MinGW-w64.txt und tesseract/crt/
+
+Die vollständige Übersicht mit weiteren Quellenangaben finden Sie in
+THIRD-PARTY.txt. Die Downloadadressen und Prüfsummen stehen im Windows-
+Paket in app/components.json und im Quellcode in build_tools/components.json.
+Bei lokaler Installation gelten die Lizenztexte der verwendeten Versionen.

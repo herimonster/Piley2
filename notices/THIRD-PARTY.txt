@@ -1,0 +1,85 @@
+Piley2 1.2.1-rc.2   /   Software acknowledgements
+=====================================================
+
+The Windows setup ZIP contains the Piley2 application and launcher. On
+first use, with your permission, setup downloads the runtime components
+directly from their suppliers and checks their sizes and SHA-256 digests.
+It extracts a private copy under app/runtime. No installer is run.
+Share the original setup ZIP. The installed folder contains additional
+third-party software with separate redistribution terms. The source
+archive also includes Tesseract data for native use.
+
+The original Piley2 code by herimonster is covered by the MIT License in
+LICENSE.txt. See ARTWORK.txt for the hedgehog. Both files are in the
+top-level Piley2 folder. Third-party licenses remain unchanged.
+
+Qt, Qt for Python and Shiboken 6.9.3
+------------------------------------
+Copyright The Qt Company Ltd and contributors. Piley2 uses these shared
+libraries under GNU LGPL version 3. See LGPL-3, GPL-3, Qt-6.9.3.txt and
+PSF-3.7.0.txt. You may modify and replace the libraries with compatible
+builds and reverse engineer Piley2 to debug those changes. Qt-SOURCE.txt
+lists the upstream source archives, checksums and replacement instructions.
+Includes Robert Penner's easing equations and Intel TinyCBOR acknowledgements.
+
+Windows runtime
+---------------
+Python 3.13.16, Python Software Foundation and contributors.
+See app/runtime/LICENSE.txt, including the additional Windows terms.
+The Windows build is for Microsoft Windows x64. Microsoft Visual C++ DLLs
+are part of the suppliers' Windows packages. Setup copies the Qt wheel's
+vcomp140.dll alongside ImageMagick for local use. Microsoft Corporation
+retains its rights. See the runtime terms before any further distribution.
+https://www.python.org/ftp/python/3.13.16/
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files
+
+PDF processing
+--------------
+pypdf 6.21.4 uses BSD-3-Clause. See pypdf.txt for the copyright holders,
+conditions and disclaimer.
+https://github.com/py-pdf/pypdf
+
+pypdfium2 5.16.1 by the pypdfium2 team and contributors uses Apache 2.0
+or BSD-3-Clause. See pypdfium2-Apache-2.0.txt and pypdfium2-BSD-3-Clause.txt.
+PDFium 161.0.8216.0 is a separate BSD-style library. See PDFium.txt.
+All the wheel's additional component notices remain in
+app/runtime/pypdfium2-5.16.1.dist-info/licenses/BUILD_LICENSES and LICENSES.
+https://github.com/pypdfium2-team/pypdfium2
+https://pdfium.googlesource.com/pdfium/+/5f9b5daac01fad24c0d6604d120922ce10a7b910
+
+ImageMagick 7.1.2-39 portable Q16 x64
+-------------------------------------
+Copyright ImageMagick Studio LLC and contributors. Piley2 runs the
+command-line tool separately. See ImageMagick.txt, ImageMagick-NOTICE.txt
+and ImageMagick.cdx.json. The vendor notices list the source references
+for the individual libraries, including LGPL and MPL components.
+https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-39
+https://github.com/ImageMagick/Windows
+
+Tesseract 5.5.6 and tessdata_fast 4.1.0
+----------------------------------------
+Copyright Hewlett-Packard Company, Google Inc. and contributors.
+The engine and English and German data use Apache 2.0. See
+Tesseract-LICENSE.txt, Tesseract-AUTHORS.txt and Tesseract.spdx.json.
+The latter covers the upstream installer, including unused components.
+The source ZIP includes eng.traineddata, deu.traineddata and pdf.ttf.
+The Windows setup retrieves the models from tessdata_fast and obtains
+the font from the engine package. See tesseract/ for dependency notices.
+https://github.com/tesseract-ocr/tesseract/tree/5.5.6
+https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0
+https://github.com/msys2/MINGW-packages
+https://repo.msys2.org/mingw/sources/
+
+Extraction and launcher
+-----------------------
+7-Zip 26.07, Copyright Igor Pavlov and contributors. Setup uses 7zr and
+the full 7-Zip extractor temporarily. See 7-Zip.txt, LGPL-2.1 and the
+release source archives at https://github.com/ip7z/7zip/releases/tag/26.07
+The Piley2 launcher is compiled with Zig 0.14.1 and MinGW-w64.
+See Zig-LICENSE.txt, MinGW-w64.txt and tesseract/crt/ for runtime notices.
+https://ziglang.org/download/0.14.1/
+
+The exact Windows download URLs, filenames, byte counts and SHA-256
+digests are listed in app/components.json in the Windows ZIP and in
+build_tools/components.json in the source ZIP. The libraries installed by
+your own package manager may differ. Consult their respective notices.
