@@ -1,6 +1,6 @@
 # Piley2 by herimonster
 
-Piley2 combines photos, scans and pages from existing PDFs in one document. Drag pages into order, rotate them individually and export to A4 or keep each imported PDF page's original size. Piley2 works locally and keeps existing PDF text, vector graphics and embedded images.
+Piley2 allows you to combine photos, scans and pages from PDFs in one joint PDF document. Drag pages into order, rotate them individually and export to A4 or keep each imported PDF page's original size. Piley2 works completely offline and keeps existing PDF text, vector graphics and embedded images.
 
 **[MIT-licensed code](LICENSE.txt) · [Separate terms for the hedgehog](ARTWORK.txt) · [Third-party notices](notices/THIRD-PARTY.txt)**
 
@@ -11,10 +11,94 @@ Piley2 combines photos, scans and pages from existing PDFs in one document. Drag
 ### Windows x64
 
 1. Extract **Piley2-1.2.1-rc.2-Windows-x64.zip** to a new writable local folder with a short path on Windows 10 22H2 or Windows 11. Leave the entire folder together.
-2. Double-click **Piley2.exe**. The first run asks for permission to download about 132 MB. Setup requires the standard Windows curl and tar utilities. It verifies the Python ZIP with SHA-256 before extraction. Python then checks every other vendor archive against the sizes and digests in `app/components.json`. Setup uses 7-Zip to unpack selected components. The ImageMagick, 7-Zip and Tesseract installers are never run.
-3. Piley2 starts automatically. The application uses its private copy under `app/runtime` on future launches. No Python installation, administrator rights or continuing internet access are needed. The program does not upload documents or check for updates. Delete the extracted folder to uninstall. Save your documents elsewhere first.
+2. Double-click **Piley2.exe**. The first run asks for permission to download about 132 MB to download ImageMagick and Tesseract which are used for image processing and text recognition. 
+3. Piley2 starts automatically. The application uses its private copy under `app/runtime` on future launches. No Python installation, administrator rights or continuing internet access are needed. The program does not upload documents or check for updates. Delete the extracted folder to uninstall.
 
-If setup fails, check your connection, available disk space (allow 700 MB during setup), folder permissions and access to python.org, files.pythonhosted.org, GitHub and its file hosts. Download integrity errors stop setup. Never disable verification. Extract a clean copy if the installed folder becomes incomplete. **Check-Piley2.cmd** exercises the installed app, ImageMagick, both OCR models, PDF import and export with temporary samples. Run it on a Windows PC before wider testing. The launcher is unsigned.
+If setup fails, check your connection, available disk space (allow 700 MB during setup), folder permissions and access to python.org, files.pythonhosted.org, GitHub and its file hosts. You can use **Check-Piley2.cmd** to check the installed app, ImageMagick, the OCR models, PDF import and export with temporary samples.
+
+### Linux, or build from source
+
+## Develop from source
+
+Piley2 uses 64-bit Python 3.11–3.13, ImageMagick 7 and Tesseract 5 for OCR. The source archive includes the English and German models along with the PDF font.
+
+### Linux
+
+Keep the entire source folder together, including `tools/tesseract/tessdata`. Install ImageMagick 7 (`magick`) and Tesseract 5 (`tesseract`) for your distribution. The source archive includes their required OCR data. In the extracted source directory, run
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+```
+
+When upgrading an existing virtual environment, run `.venv/bin/python -m pip install -r requirements.txt` again to install the dependencies.
+
+### Windows
+
+The following commands run in the extracted source directory on Windows.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+For source runs, Piley2 looks for the native executables on PATH and in their usual Windows installation locations. The environment variables `PILEY2_MAGICK` and `PILEY2_TESSERACT` can specify full executable paths. The configured Windows app always uses its private runtime.
+
+### Tests
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe main.py --self-test
+```
+
+The test suite uses Qt's offscreen platform by default. The self-test exercises German and mixed English/German OCR, an image-only export, and a mixed export that reuses the original searchable PDF pages. Set `QT_QPA_PLATFORM=offscreen` for the self-test on a headless Linux machine. Integration cases exercise the native tools, including real text recognition. Missing optional tools cause the relevant integration cases to skip.
+
+### Rebuild the release archives
+
+On Windows with Python 3.13 and the Python launcher, run **build-windows.cmd**. On Linux, create a build environment with Python 3.11–3.13, then run
+
+```sh
+python -m pip install -r build_tools/requirements.txt
+python build_tools/portable.py
+```
+
+The build produces the Windows setup ZIP, source ZIP and SHA-256 list under `dist`. It compiles the Unicode launcher with Zig 0.14.1. The packaging step verifies mandatory licenses, versions and launcher imports. It rejects vendor executables and private runtime folders. When upgrading dependencies, check their terms, refresh notices and the manifest, and repeat runtime verification. Rebuild into a fresh ZIP for each release.
+
+### Prepare a private runtime manually
+
+For a personal Windows copy, you can also prepare an extracted folder using Python 3.11 or newer. From the source directory run the following command, replacing the last path with the folder containing Piley2.exe.
+
+```sh
+python build_tools/setup_runtime.py --prepare /path/to/extracted/Piley2
+```
+
+On Linux add `--seven-zip /usr/bin/7z` with the full path to a local 7-Zip tool supporting NSIS. To use an existing local download cache without network access, add `--offline /path/to/cache`. The cache filenames and SHA-256 values are defined in `build_tools/components.json`. Setup refuses to overwrite an existing runtime. The prepared folder is for the recipient’s own Windows machine. Keep it separate from the ZIP for sharing.
+
+Run `python build_tools/verify_runtime.py /path/to/extracted/Piley2` with the build dependencies installed to inspect the prepared x64 binaries and DLL imports. On Windows also run Check-Piley2.cmd from the extracted folder. On Linux, use the native Python instructions above to run the application.
+
+### Source map
+
+| File | Purpose |
+| --- | --- |
+| `main.py` | Runtime setup and application entry point |
+| `piley2/startup.py` | Portable DLL search paths and startup diagnostics |
+| `piley2/window.py` | Controls, history, file dialogs and batch operations |
+| `piley2/about.py` | Bilingual help, project credits and local license viewer |
+| `piley2/widgets.py` | Page list, drag handling, page preview, progress and animation |
+| `piley2/engine.py` | Page model, geometry, ImageMagick, OCR and cancellation |
+| `piley2/pdf.py` | Mixed page assembly, image embedding, OCR alignment and atomic output |
+| `piley2/pdfpages.py` | PDF import, PDFium previews, existing text and PDF page placement |
+| `piley2/workers.py` | Background work and preview coordination |
+| `piley2/selftest.py` | Portable diagnostics |
+| `piley2/i18n.py`, `piley2/de.json` | Operating system language, Qt translations and German messages |
+| `tools/tesseract/tessdata/` | English and German models and searchable PDF font for source runs |
+| `piley2/assets/` | Icons, stylesheet and replaceable GIF |
+| `build_tools/` | Portable packaging, launcher and pinned dependencies |
+| `notices/` | License texts, source locations and dependency notices |
+
+Previews are limited to 1600 pixels on the longest side. PDFium calls run serially off the UI thread. Export reads original images individually and opens each PDF source once per export. Encoded page streams stay in memory until the PDF is written, so very large batches can require substantial memory. The app stages a temporary file beside the requested output and replaces the destination only after successful writing. An interrupted or cancelled operation leaves an existing PDF in place.
 
 ## Licensing and credits
 
@@ -84,80 +168,3 @@ OCR reads the visible, adjusted pixels before any JPEG compression or downsampli
 
 Place a trusted Tesseract 5 language model such as `fra.traineddata` in `app/runtime/tools/tesseract/tessdata` in the extracted Windows folder or `tools/tesseract/tessdata` in the source folder. Restart the app. Models are available from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Use the same model family for combined languages. The build includes English, German and a combined English + German choice.
 
-## Develop from source
-
-Use 64-bit Python 3.11–3.13, ImageMagick 7 and Tesseract 5 for OCR. The source archive includes the English and German models along with the PDF font. The following commands run in the extracted source directory on Windows.
-
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-```
-
-For source runs, Piley2 looks for the native executables on PATH and in their usual Windows installation locations. The environment variables `PILEY2_MAGICK` and `PILEY2_TESSERACT` can specify full executable paths. The configured Windows app always uses its private runtime.
-
-### Linux
-
-Keep the entire source folder together, including `tools/tesseract/tessdata`. Install ImageMagick 7 (`magick`) and Tesseract 5 (`tesseract`) for your distribution. The source archive includes their required OCR data. In the extracted source directory, run
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python main.py
-```
-
-When upgrading an existing virtual environment, run `.venv/bin/python -m pip install -r requirements.txt` again to install pypdfium2. Then start the new `main.py` with that interpreter. Piley2 uses the supplied German and English models even if `tesseract --list-langs` only shows English. Additional languages come from your local Tesseract installation. No system data files or environment settings are changed.
-
-### Tests
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe main.py --self-test
-```
-
-The test suite uses Qt's offscreen platform by default. The self-test exercises German and mixed English/German OCR, an image-only export, and a mixed export that reuses the original searchable PDF pages. Set `QT_QPA_PLATFORM=offscreen` for the self-test on a headless Linux machine. Integration cases exercise the native tools, including real text recognition. Missing optional tools cause the relevant integration cases to skip.
-
-### Rebuild the release archives
-
-On Windows with Python 3.13 and the Python launcher, run **build-windows.cmd**. On Linux, create a build environment with Python 3.11–3.13, then run
-
-```sh
-python -m pip install -r build_tools/requirements.txt
-python build_tools/portable.py
-```
-
-The build produces the Windows setup ZIP, source ZIP and SHA-256 list under `dist`. It compiles the Unicode launcher with Zig 0.14.1. The packaging step verifies mandatory licenses, versions and launcher imports. It rejects vendor executables and private runtime folders. When upgrading dependencies, check their terms, refresh notices and the manifest, and repeat runtime verification. Rebuild into a fresh ZIP for each release.
-
-### Prepare a private runtime manually
-
-For a personal Windows copy, you can also prepare an extracted folder using Python 3.11 or newer. From the source directory run the following command, replacing the last path with the folder containing Piley2.exe.
-
-```sh
-python build_tools/setup_runtime.py --prepare /path/to/extracted/Piley2
-```
-
-On Linux add `--seven-zip /usr/bin/7z` with the full path to a local 7-Zip tool supporting NSIS. To use an existing local download cache without network access, add `--offline /path/to/cache`. The cache filenames and SHA-256 values are defined in `build_tools/components.json`. Setup refuses to overwrite an existing runtime. The prepared folder is for the recipient’s own Windows machine. Keep it separate from the ZIP for sharing.
-
-Run `python build_tools/verify_runtime.py /path/to/extracted/Piley2` with the build dependencies installed to inspect the prepared x64 binaries and DLL imports. On Windows also run Check-Piley2.cmd from the extracted folder. On Linux, use the native Python instructions above to run the application.
-
-### Source map
-
-| File | Purpose |
-| --- | --- |
-| `main.py` | Runtime setup and application entry point |
-| `piley2/startup.py` | Portable DLL search paths and startup diagnostics |
-| `piley2/window.py` | Controls, history, file dialogs and batch operations |
-| `piley2/about.py` | Bilingual help, project credits and local license viewer |
-| `piley2/widgets.py` | Page list, drag handling, page preview, progress and animation |
-| `piley2/engine.py` | Page model, geometry, ImageMagick, OCR and cancellation |
-| `piley2/pdf.py` | Mixed page assembly, image embedding, OCR alignment and atomic output |
-| `piley2/pdfpages.py` | PDF import, PDFium previews, existing text and PDF page placement |
-| `piley2/workers.py` | Background work and preview coordination |
-| `piley2/selftest.py` | Portable diagnostics |
-| `piley2/i18n.py`, `piley2/de.json` | Operating system language, Qt translations and German messages |
-| `tools/tesseract/tessdata/` | English and German models and searchable PDF font for source runs |
-| `piley2/assets/` | Icons, stylesheet and replaceable GIF |
-| `build_tools/` | Portable packaging, launcher and pinned dependencies |
-| `notices/` | License texts, source locations and dependency notices |
-
-Previews are limited to 1600 pixels on the longest side. PDFium calls run serially off the UI thread. Export reads original images individually and opens each PDF source once per export. Encoded page streams stay in memory until the PDF is written, so very large batches can require substantial memory. The app stages a temporary file beside the requested output and replaces the destination only after successful writing. An interrupted or cancelled operation leaves an existing PDF in place.
