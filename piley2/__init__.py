@@ -4,4 +4,4 @@
 """Piley2 combines images and PDF pages locally on the desktop."""
 
 __author__ = "herimonster"
-__version__ = "1.2.1-rc.2"
+__version__ = "1.2.1"

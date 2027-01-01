@@ -1,4 +1,4 @@
-Piley2 1.2.1-rc.2   /   Software acknowledgements
+Piley2 1.2.1   /   Software acknowledgements
 =====================================================
 
 The Windows setup ZIP contains the Piley2 application and launcher. On

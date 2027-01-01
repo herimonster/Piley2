@@ -100,7 +100,7 @@ class About(QDialog):
                 label("Piley2", "brand"),
                 version,
                 None,
-                label(tr("Release candidate"), "muted"),
+                label(tr("Stable release"), "muted"),
                 gap=12,
             )
         )

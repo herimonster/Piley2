@@ -101,7 +101,7 @@ def download(name: str, cache: Path, report, *, offline=False):
             raise ValueError(f"{name} (SHA-256)")
         report(item["bytes"])
         return
-    request = urllib.request.Request(item["url"], headers={"User-Agent": "Piley2-Setup/1.2.1-rc.2"})
+    request = urllib.request.Request(item["url"], headers={"User-Agent": "Piley2-Setup/1.2.1"})
     tmp = target.with_suffix(target.suffix + ".part")
     for attempt in range(2):
         try:
@@ -238,7 +238,7 @@ def install(app: Path, stage: Path, status, *, offline=None, seven=None):
     private = stage / "runtime"
     build_runtime(cache, private, seven)
     status(99, "finish")
-    (private / "ready.txt").write_text("Piley2 1.2.1-rc.2\n", encoding="ascii")
+    (private / "ready.txt").write_text("Piley2 1.2.1\n", encoding="ascii")
     private.rename(destination)
 
 

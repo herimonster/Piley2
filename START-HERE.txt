@@ -1,4 +1,4 @@
-﻿PILEY2  1.2.1-rc.2  /  WINDOWS x64
+﻿PILEY2  1.2.1  /  WINDOWS x64
 
 Deutsch — siehe ERSTE-SCHRITTE.txt.
 

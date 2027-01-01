@@ -1,4 +1,4 @@
-﻿PILEY2  1.2.1-rc.2  /  WINDOWS x64
+﻿PILEY2  1.2.1  /  WINDOWS x64
 
 1. Entpacken Sie das vollständige ZIP unter Windows 10 22H2 oder Windows 11
    x64 in einen neuen, beschreibbaren Ordner mit kurzem Pfad. Die Ordner app

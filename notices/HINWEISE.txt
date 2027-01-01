@@ -1,4 +1,4 @@
-Piley2 1.2.1-rc.2   /   Hinweise zu Software von Drittanbietern
+Piley2 1.2.1   /   Hinweise zu Software von Drittanbietern
 ================================================================
 
 Das Windows-Archiv enthält die Anwendung und das Startprogramm. Mit Ihrer

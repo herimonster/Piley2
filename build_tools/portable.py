@@ -24,7 +24,8 @@ OUTPUT = PROJECT / "dist"
 sys.path.insert(0, str(PROJECT))
 from piley2 import __author__, __version__
 
-STEM = f"Piley2-{__version__}"
+# Keep asset names stable for the README's GitHub releases/latest/download links.
+STEM = "Piley2"
 WINDOWS = STEM + "-Windows-x64.zip"
 SOURCE = STEM + "-Source.zip"
 GUIDES = ("START-HERE.txt", "ERSTE-SCHRITTE.txt")
@@ -258,7 +259,7 @@ def write_zip(root, target):
         for path in sorted(root.rglob("*")):
             if path.is_file():
                 info = zipfile.ZipInfo(
-                    path.relative_to(root.parent).as_posix(), (2026, 12, 30, 0, 0, 0)
+                    path.relative_to(root.parent).as_posix(), (2027, 1, 1, 0, 0, 0)
                 )
                 info.create_system = 3
                 mode = 0o755 if path.suffix == ".exe" else 0o644
