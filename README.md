@@ -6,9 +6,11 @@ Piley2 allows you to combine photos, scans and pages from PDFs in one joint PDF 
 
 ![Piley2 showing four sample pages](preview.png)
 
-## Release candidate 1.2.1-rc.2
+## How to run
 
-### Windows x64
+### Windows
+
+#### Binaries
 
 1. Extract **Piley2-1.2.1-rc.2-Windows-x64.zip** to a new writable local folder with a short path on Windows 10 22H2 or Windows 11. Leave the entire folder together.
 2. Double-click **Piley2.exe**. The first run asks for permission to download about 132 MB to download ImageMagick and Tesseract which are used for image processing and text recognition. 
@@ -16,13 +18,29 @@ Piley2 allows you to combine photos, scans and pages from PDFs in one joint PDF 
 
 If setup fails, check your connection, available disk space (allow 700 MB during setup), folder permissions and access to python.org, files.pythonhosted.org, GitHub and its file hosts. You can use **Check-Piley2.cmd** to check the installed app, ImageMagick, the OCR models, PDF import and export with temporary samples.
 
-### Linux, or build from source
+#### Run from source
 
-## Develop from source
+Use the following commands in the extracted source directory on Windows to run Piley2 fro source
 
-Piley2 uses 64-bit Python 3.11–3.13, ImageMagick 7 and Tesseract 5 for OCR. The source archive includes the English and German models along with the PDF font.
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+For source runs, Piley2 looks for the native executables on PATH and in their usual Windows installation locations. The environment variables `PILEY2_MAGICK` and `PILEY2_TESSERACT` can specify full executable paths. The configured Windows app always uses its private runtime.
+
+#### Build from source
+
+On Windows with Python 3.13 and the Python launcher, run **build-windows.cmd**.
+
+The build produces the Windows setup ZIP, source ZIP and SHA-256 list under `dist`. It compiles the Unicode launcher with Zig 0.14.1. The packaging step verifies mandatory licenses, versions and launcher imports. 
 
 ### Linux
+
+#### Run from source
+
+Piley2 uses 64-bit Python 3.11–3.13, ImageMagick 7 and Tesseract 5 for OCR. The source archive includes the English and German models along with the PDF font.
 
 Keep the entire source folder together, including `tools/tesseract/tessdata`. Install ImageMagick 7 (`magick`) and Tesseract 5 (`tesseract`) for your distribution. The source archive includes their required OCR data. In the extracted source directory, run
 
@@ -34,17 +52,14 @@ python3 -m venv .venv
 
 When upgrading an existing virtual environment, run `.venv/bin/python -m pip install -r requirements.txt` again to install the dependencies.
 
-### Windows
+#### Build from source
 
-The following commands run in the extracted source directory on Windows.
+On Linux, create a build environment with Python 3.11–3.13, then run
 
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
+```sh
+python -m pip install -r build_tools/requirements.txt
+python build_tools/portable.py
 ```
-
-For source runs, Piley2 looks for the native executables on PATH and in their usual Windows installation locations. The environment variables `PILEY2_MAGICK` and `PILEY2_TESSERACT` can specify full executable paths. The configured Windows app always uses its private runtime.
 
 ### Tests
 
@@ -55,74 +70,8 @@ For source runs, Piley2 looks for the native executables on PATH and in their us
 
 The test suite uses Qt's offscreen platform by default. The self-test exercises German and mixed English/German OCR, an image-only export, and a mixed export that reuses the original searchable PDF pages. Set `QT_QPA_PLATFORM=offscreen` for the self-test on a headless Linux machine. Integration cases exercise the native tools, including real text recognition. Missing optional tools cause the relevant integration cases to skip.
 
-### Rebuild the release archives
 
-On Windows with Python 3.13 and the Python launcher, run **build-windows.cmd**. On Linux, create a build environment with Python 3.11–3.13, then run
-
-```sh
-python -m pip install -r build_tools/requirements.txt
-python build_tools/portable.py
-```
-
-The build produces the Windows setup ZIP, source ZIP and SHA-256 list under `dist`. It compiles the Unicode launcher with Zig 0.14.1. The packaging step verifies mandatory licenses, versions and launcher imports. It rejects vendor executables and private runtime folders. When upgrading dependencies, check their terms, refresh notices and the manifest, and repeat runtime verification. Rebuild into a fresh ZIP for each release.
-
-### Prepare a private runtime manually
-
-For a personal Windows copy, you can also prepare an extracted folder using Python 3.11 or newer. From the source directory run the following command, replacing the last path with the folder containing Piley2.exe.
-
-```sh
-python build_tools/setup_runtime.py --prepare /path/to/extracted/Piley2
-```
-
-On Linux add `--seven-zip /usr/bin/7z` with the full path to a local 7-Zip tool supporting NSIS. To use an existing local download cache without network access, add `--offline /path/to/cache`. The cache filenames and SHA-256 values are defined in `build_tools/components.json`. Setup refuses to overwrite an existing runtime. The prepared folder is for the recipient’s own Windows machine. Keep it separate from the ZIP for sharing.
-
-Run `python build_tools/verify_runtime.py /path/to/extracted/Piley2` with the build dependencies installed to inspect the prepared x64 binaries and DLL imports. On Windows also run Check-Piley2.cmd from the extracted folder. On Linux, use the native Python instructions above to run the application.
-
-### Source map
-
-| File | Purpose |
-| --- | --- |
-| `main.py` | Runtime setup and application entry point |
-| `piley2/startup.py` | Portable DLL search paths and startup diagnostics |
-| `piley2/window.py` | Controls, history, file dialogs and batch operations |
-| `piley2/about.py` | Bilingual help, project credits and local license viewer |
-| `piley2/widgets.py` | Page list, drag handling, page preview, progress and animation |
-| `piley2/engine.py` | Page model, geometry, ImageMagick, OCR and cancellation |
-| `piley2/pdf.py` | Mixed page assembly, image embedding, OCR alignment and atomic output |
-| `piley2/pdfpages.py` | PDF import, PDFium previews, existing text and PDF page placement |
-| `piley2/workers.py` | Background work and preview coordination |
-| `piley2/selftest.py` | Portable diagnostics |
-| `piley2/i18n.py`, `piley2/de.json` | Operating system language, Qt translations and German messages |
-| `tools/tesseract/tessdata/` | English and German models and searchable PDF font for source runs |
-| `piley2/assets/` | Icons, stylesheet and replaceable GIF |
-| `build_tools/` | Portable packaging, launcher and pinned dependencies |
-| `notices/` | License texts, source locations and dependency notices |
-
-Previews are limited to 1600 pixels on the longest side. PDFium calls run serially off the UI thread. Export reads original images individually and opens each PDF source once per export. Encoded page streams stay in memory until the PDF is written, so very large batches can require substantial memory. The app stages a temporary file beside the requested output and replaces the destination only after successful writing. An interrupted or cancelled operation leaves an existing PDF in place.
-
-## Licensing and credits
-
-**Code © 2026 herimonster.** The original Piley2 code, launcher, build scripts, tests and documentation text are available under the [MIT License](LICENSE.txt). Include the copyright and permission notice in copies or substantial portions of the software.
-
-**The hedgehog is excluded from MIT.** The [artwork terms in English and German](ARTWORK.txt) allow sharing complete, unchanged releases, making source forks for development, running local builds and showing Piley2 in reviews and documentation. Please get permission from herimonster before reusing or adapting the hedgehog.
-
-For a modified release without that permission, provide your own `mark.png`, `piley2.ico` and `busy.gif` in `piley2/assets/`. Replace `preview.png` and `preview-de.png` with screenshots of your version. Rebuild the Windows launcher to replace its embedded icon. Keep the original MIT and applicable third-party notices with your release.
-
-Piley2 is based on the original Piley and its hedgehog. ChatGPT (OpenAI) helped write code, run tests and adapt the artwork.
-
-### Third-party software and data
-
-**Qt, PySide6 and Shiboken are used under the GNU LGPL version 3.** You may replace the libraries with compatible modified versions and reverse engineer Piley2 to debug your modifications. See [source archives and replacement instructions](notices/Qt-SOURCE.txt), [LGPL](notices/LGPL-3), [GPL](notices/GPL-3), [Qt component notices](notices/Qt-6.9.3.txt) and [the third-party inventory](notices/THIRD-PARTY.txt). Press F1 to view credits and licenses locally. Third-party software, fonts and language models retain their own licenses.
-
-## Language and OCR
-
-Piley2 uses the operating system's display language at startup. German locales such as `de-DE`, `de-AT` and `de-CH` select German. English is the fallback for other or unset languages. Press **F1** for localized help. See [the German interface](preview-de.png) and [Erste Schritte](ERSTE-SCHRITTE.txt).
-
-**Searchable PDF** is enabled when OCR is available. The initial text language follows the interface. In **Text recognition** you can independently choose **English**, **German**, or **English + German**. Choose the combination for a mixed document. These controls appear when you select an image. Turn off **Searchable PDF** to skip OCR for images. Imported PDF pages retain their existing text in either case. If Tesseract is missing, export still works without new OCR.
-
-For a temporary override, set `PILEY2_UI_LANGUAGE` to `de` or `en` before launch. The hedgehog from the original Piley appears in the header, title bar and launcher. During longer operations it sorts pages in the [busy animation](piley2/assets/busy.gif).
-
-## Make a PDF
+## Usage
 
 1. Choose **Add files** or drop files into the window. Every PDF page appears separately, with the original page number under the filename. A photo between two PDFs stays between the two groups of pages.
 2. Drag pages into position. The teal line marks the destination. Select a page and use the arrows to rotate it in 90° steps. Use **Remove** to leave that page out. You can import the same file more than once and edit each copy independently.
@@ -167,4 +116,41 @@ OCR reads the visible, adjusted pixels before any JPEG compression or downsampli
 ### Add an OCR language
 
 Place a trusted Tesseract 5 language model such as `fra.traineddata` in `app/runtime/tools/tesseract/tessdata` in the extracted Windows folder or `tools/tesseract/tessdata` in the source folder. Restart the app. Models are available from [tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast). Use the same model family for combined languages. The build includes English, German and a combined English + German choice.
+
+
+## Licensing and credits
+
+**Code © 2026 herimonster.** The original Piley2 code, launcher, build scripts, tests and documentation text are available under the [MIT License](LICENSE.txt). Include the copyright and permission notice in copies or substantial portions of the software.
+
+**The hedgehog is excluded from MIT.** The [artwork terms in English and German](ARTWORK.txt) allow sharing complete, unchanged releases, making source forks for development, running local builds and showing Piley2 in reviews and documentation. Please get permission from herimonster before reusing or adapting the hedgehog.
+
+For a modified release without that permission, provide your own `mark.png`, `piley2.ico` and `busy.gif` in `piley2/assets/`. Replace `preview.png` and `preview-de.png` with screenshots of your version. Rebuild the Windows launcher to replace its embedded icon. Keep the original MIT and applicable third-party notices with your release.
+
+Piley2 is based on the original Piley and its hedgehog. ChatGPT (OpenAI) helped write code, run tests and adapt the artwork.
+
+### Third-party software and data
+
+**Qt, PySide6 and Shiboken are used under the GNU LGPL version 3.** You may replace the libraries with compatible modified versions and reverse engineer Piley2 to debug your modifications. See [source archives and replacement instructions](notices/Qt-SOURCE.txt), [LGPL](notices/LGPL-3), [GPL](notices/GPL-3), [Qt component notices](notices/Qt-6.9.3.txt) and [the third-party inventory](notices/THIRD-PARTY.txt). Press F1 to view credits and licenses locally. Third-party software, fonts and language models retain their own licenses.
+
+
+## Source map
+
+| File | Purpose |
+| --- | --- |
+| `main.py` | Runtime setup and application entry point |
+| `piley2/startup.py` | Portable DLL search paths and startup diagnostics |
+| `piley2/window.py` | Controls, history, file dialogs and batch operations |
+| `piley2/about.py` | Bilingual help, project credits and local license viewer |
+| `piley2/widgets.py` | Page list, drag handling, page preview, progress and animation |
+| `piley2/engine.py` | Page model, geometry, ImageMagick, OCR and cancellation |
+| `piley2/pdf.py` | Mixed page assembly, image embedding, OCR alignment and atomic output |
+| `piley2/pdfpages.py` | PDF import, PDFium previews, existing text and PDF page placement |
+| `piley2/workers.py` | Background work and preview coordination |
+| `piley2/selftest.py` | Portable diagnostics |
+| `piley2/i18n.py`, `piley2/de.json` | Operating system language, Qt translations and German messages |
+| `tools/tesseract/tessdata/` | English and German models and searchable PDF font for source runs |
+| `piley2/assets/` | Icons, stylesheet and replaceable GIF |
+| `build_tools/` | Portable packaging, launcher and pinned dependencies |
+| `notices/` | License texts, source locations and dependency notices |
+
 
