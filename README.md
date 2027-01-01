@@ -12,6 +12,8 @@ Piley2 allows you to combine photos, scans and pages from PDFs in one joint PDF 
 
 #### Binaries
 
+**[Download Piley2 for Windows binary (64-bit)](https://github.com/herimonster/Piley2/releases/download/v1.2.1-rc.2/Piley2-1.2.1-rc.2-Windows-x64.zip)**
+
 1. Extract **Piley2-1.2.1-rc.2-Windows-x64.zip** to a new writable local folder with a short path on Windows 10 22H2 or Windows 11. Leave the entire folder together.
 2. Double-click **Piley2.exe**. The first run asks for permission to download about 132 MB to download ImageMagick and Tesseract which are used for image processing and text recognition. 
 3. Piley2 starts automatically. The application uses its private copy under `app/runtime` on future launches. No Python installation, administrator rights or continuing internet access are needed. The program does not upload documents or check for updates. Delete the extracted folder to uninstall.
@@ -19,6 +21,8 @@ Piley2 allows you to combine photos, scans and pages from PDFs in one joint PDF 
 If setup fails, check your connection, available disk space (allow 700 MB during setup), folder permissions and access to python.org, files.pythonhosted.org, GitHub and its file hosts. You can use **Check-Piley2.cmd** to check the installed app, ImageMagick, the OCR models, PDF import and export with temporary samples.
 
 #### Run from source
+
+**[Download Piley2 sources](https://github.com/herimonster/Piley2/releases/download/v1.2.1-rc.2/Piley2-1.2.1-rc.2-Source.zip)**
 
 Use the following commands in the extracted source directory on Windows to run Piley2 fro source
 
@@ -39,6 +43,8 @@ The build produces the Windows setup ZIP, source ZIP and SHA-256 list under `dis
 ### Linux
 
 #### Run from source
+
+**[Download Piley2 sources](https://github.com/herimonster/Piley2/releases/download/v1.2.1-rc.2/Piley2-1.2.1-rc.2-Source.zip)**
 
 Piley2 uses 64-bit Python 3.11–3.13, ImageMagick 7 and Tesseract 5 for OCR. The source archive includes the English and German models along with the PDF font.
 
